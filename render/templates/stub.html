@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block body %}
+<a class="back" href="{{ ('/practice/class-' ~ bundle_class) | url }}">← Back</a>
+<h1 class="hero">{{ chapter_title }}</h1>
+<p class="sub">{{ chapter_desc }}</p>
+<div class="panel">
+  <strong>No bundles generated for this chapter yet.</strong>
+  <span class="plus">the renderer builds whatever the pipeline emits</span>
+</div>
+{% endblock %}

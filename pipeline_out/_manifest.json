@@ -1,0 +1,101 @@
+{
+  "class_no": 10,
+  "chapter": "quadratic-equations",
+  "chapter_title": "Quadratic Equations",
+  "chapter_desc": "Solve quadratic equations by factorization, completing the square, and the quadratic formula.",
+  "topics": [
+    {
+      "topic": "factorisation-method",
+      "topic_title": "Factorisation Method",
+      "desc": "Split the middle term and factorise to solve quadratic equations with stage-wise mastery.",
+      "subtopics": [
+        {
+          "subtopic": "monic-quadratics-a-1",
+          "subtopic_title": "Monic Quadratics (a = 1)",
+          "desc": "Solve equations of form x^2 + bx + c = 0 using split-and-factorize with guided reasoning."
+        },
+        {
+          "subtopic": "word-problems-to-quadratics",
+          "subtopic_title": "Word Problems to Quadratics",
+          "desc": "Convert contextual statements into quadratic equations and solve using factorisation method."
+        },
+        {
+          "subtopic": "a-1-both-roots-positive",
+          "subtopic_title": "a = 1, Both Roots Positive",
+          "desc": "Equations where b < 0 and c > 0 \u2014 both roots are positive integers. Find a pair that multiplies to c and sums to |b|."
+        },
+        {
+          "subtopic": "a-1-one-root-positive-one-negative",
+          "subtopic_title": "a = 1, One Root Positive, One Negative",
+          "desc": "Equations where c < 0 \u2014 one root is positive and one is negative. The sign of b tells which root has greater magnitude."
+        },
+        {
+          "subtopic": "a-1-both-roots-negative",
+          "subtopic_title": "a = 1, Both Roots Negative",
+          "desc": "Equations where b > 0 and c > 0 \u2014 both roots are negative integers. Find two positive numbers that add to b and multiply to c."
+        },
+        {
+          "subtopic": "a-1-one-root-is-zero-c-0",
+          "subtopic_title": "a = 1, One Root Is Zero (c = 0)",
+          "desc": "Equations with no constant term \u2014 one root is always zero. Factor out x directly and solve the remaining linear factor."
+        },
+        {
+          "subtopic": "a-1-equal-and-opposite-roots-b-0",
+          "subtopic_title": "a = 1, Equal and Opposite Roots (b = 0)",
+          "desc": "Equations with no middle term \u2014 roots are +k and -k. Recognise the difference of squares pattern."
+        }
+      ]
+    },
+    {
+      "topic": "quadratic-formula",
+      "topic_title": "Quadratic Formula",
+      "desc": "Apply x = (-b \u00b1 \u221a(b\u00b2-4ac)) / 2a to solve any quadratic equation with guided stage-wise practice.",
+      "subtopics": [
+        {
+          "subtopic": "integer-roots-via-formula",
+          "subtopic_title": "Integer Roots via Formula",
+          "desc": "Apply the quadratic formula where the discriminant is a perfect square."
+        },
+        {
+          "subtopic": "nature-of-roots-from-discriminant",
+          "subtopic_title": "Nature of Roots from Discriminant",
+          "desc": "Read off the sign of b\u00b2 - 4ac to classify the roots without solving."
+        }
+      ]
+    },
+    {
+      "topic": "completing-the-square-method",
+      "topic_title": "Completing the Square Method",
+      "desc": "Rewrite x\u00b2 + bx + c = 0 as (x + b/2)\u00b2 = k and read off the roots directly \u2014 with sub-topics from integer roots to equal and zero roots.",
+      "subtopics": [
+        {
+          "subtopic": "integer-roots-by-completing-the-square",
+          "subtopic_title": "Integer Roots by Completing the Square",
+          "desc": "Complete the square on a monic quadratic with integer roots."
+        },
+        {
+          "subtopic": "equal-roots-by-completing-the-square",
+          "subtopic_title": "Equal Roots by Completing the Square",
+          "desc": "Perfect square trinomials where both roots coincide."
+        }
+      ]
+    },
+    {
+      "topic": "word-problems-on-quadratic-equations",
+      "topic_title": "Word Problems on Quadratic Equations",
+      "desc": "Convert real-world contexts \u2014 consecutive integers, rectangle areas, ages, and speed-distance-time \u2014 into quadratic equations and solve with stage-wise guided practice.",
+      "subtopics": [
+        {
+          "subtopic": "consecutive-integer-problems",
+          "subtopic_title": "Consecutive Integer Problems",
+          "desc": "Model products of consecutive integers as a quadratic and select the feasible root."
+        },
+        {
+          "subtopic": "rectangle-area-problems",
+          "subtopic_title": "Rectangle Area Problems",
+          "desc": "Translate area and perimeter conditions into a quadratic in one dimension."
+        }
+      ]
+    }
+  ]
+}

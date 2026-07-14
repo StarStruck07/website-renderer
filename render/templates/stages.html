@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block body %}
+<h1 class="hero small">Choose Your Stage</h1>
+<p class="sub">Accuracy -&gt; Speed -&gt; Exam Mastery</p>
+
+<section class="recall">
+  <h4>Quick Topic Recall: {{ b.topic_title }}</h4>
+  <p><strong>Key Formula:</strong> {{ b.recall.key_formula }}</p>
+  <div class="two">
+    <div>
+      <h5>Variable Definitions</h5>
+      <ul>{% for v in b.recall.variable_definitions %}<li>{{ v }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h5>Worked Example</h5>
+      <ol>{% for line in b.recall.worked_example %}<li>{{ line }}</li>{% endfor %}</ol>
+    </div>
+  </div>
+</section>
+
+{% for st in b.stages %}
+<section class="stage-card" data-stage="{{ st.stage }}" data-unlocked-by="{{ st.unlocked_by or '' }}"
+         data-gating="{{ 'on' if gating else 'off' }}"
+         data-node="{{ b.node_id }}">
+  <div class="stage-head">
+    <h3>{{ ['🎓','⚡','🎯'][st.stage - 1] }} {{ st.title }}</h3>
+    <span class="pill">{{ st.question_count }} Questions</span>
+  </div>
+  <p>{{ st.blurb }}</p>
+  <ul>{% for x in st.bullets %}<li>{{ x }}</li>{% endfor %}</ul>
+  <p class="meta"><strong>Min Accuracy:</strong> {{ st.min_accuracy }}%</p>
+  <p class="meta"><strong>Time Limit:</strong> {{ st.time_limit_label }}</p>
+  <p class="meta"><strong>Status:</strong> <span class="status">Locked</span></p>
+  <a class="btn wide start" href="{{ st.href | url }}">Start Stage</a>
+</section>
+{% endfor %}
+
+<h3 class="faq-h">Frequently Asked Questions</h3>
+<div class="faqs">
+  {% for f in b.faqs %}
+  <details class="faq"><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>
+  {% endfor %}
+</div>
+{% endblock %}

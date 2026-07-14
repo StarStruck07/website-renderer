@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block body %}
+<a class="back" href="{{ ('/practice/class-' ~ bundle_class) | url }}">← Back to Topics</a>
+<h1 class="hero">Class {{ bundle_class }} - Mathematics - {{ chapter_title }}</h1>
+<p class="sub">Choose a topic to continue to sub-topic selection.</p>
+
+{% for t in topics %}
+<section class="rowcard">
+  <h3>{{ t.topic_title }}</h3>
+  <p>{{ t.desc }}</p>
+  <a class="btn" href="{{ t.href | url }}">Choose Sub-topic</a>
+</section>
+{% endfor %}
+<div class="panel"><strong>About {{ chapter_title }}</strong><span class="plus">+</span></div>
+{% endblock %}

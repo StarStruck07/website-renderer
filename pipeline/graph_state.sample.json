@@ -1,0 +1,241 @@
+{
+  "_comment": "This is the shape your v2 LangGraph produces for ONE subtopic, using the exact field names from src/schemas/models_v2.py. Agent 4 emits Question, agent 5 emits Solution with SolutionStep+StepValue, agents 6/8 emit verifications, agent 7 emits BlankPlan, and assemble.build_stage2 emits the continuous_solution + span blanks. The adapter reads this shape. Stage 1 uses the solution steps directly; Stage 2 uses the assembled continuous_solution + blanks; Stage 3 uses the statement + final_answer.",
+
+  "class_no": 10,
+  "chapter": "Quadratic Equations",
+  "topic": "Factorisation Method",
+  "subtopic": "a = 1, One Root Positive, One Negative",
+
+  "variants": [
+    {
+      "question": {
+        "id": "qe_factor_oneposoneneg_v1",
+        "subtopic_name": "a = 1, One Root Positive, One Negative",
+        "method": "factorisation",
+        "statement": "Solve x^2 - x - 12 = 0 using factorisation.",
+        "variant_index": 1
+      },
+      "solution": {
+        "question_id": "qe_factor_oneposoneneg_v1",
+        "method_used": "factorisation",
+        "final_answer": "x = -3, x = 4",
+        "steps": [
+          {
+            "step_number": 1,
+            "title": "Identify the coefficients",
+            "working": "Compare the equation with the standard form a x^2 + b x + c = 0.",
+            "result": "a = 1, b = -1, c = -12",
+            "display": "a = 1, b = -1, c = -12",
+            "values": [
+              {"text": "1", "provenance": "given"},
+              {"text": "-1", "provenance": "given"},
+              {"text": "-12", "provenance": "given"}
+            ],
+            "hint": "Match the equation term by term against a x^2 + b x + c.",
+            "audio_script": "Compare with a x squared plus b x plus c. Here a is one, b is minus one, and c is minus twelve."
+          },
+          {
+            "step_number": 2,
+            "title": "Find the factor pair",
+            "working": "We need two numbers whose product is c = -12 and whose sum is b = -1. Since c is negative, one is positive and one is negative.",
+            "result": "3 and -4",
+            "display": "p = 3,  q = -4",
+            "values": [
+              {"text": "3", "provenance": "derived"},
+              {"text": "-4", "provenance": "derived"}
+            ],
+            "hint": "Look for a factor pair of -12 that adds up to -1.",
+            "audio_script": "Find two numbers multiplying to minus twelve and adding to minus one. Those are three and minus four."
+          },
+          {
+            "step_number": 3,
+            "title": "Write the factored form",
+            "working": "Use the factor pair to write the equation as a product of two brackets.",
+            "result": "(x + 3)(x - 4) = 0",
+            "display": "(x + 3)(x - 4) = 0",
+            "values": [
+              {"text": "3", "provenance": "derived"},
+              {"text": "4", "provenance": "derived"}
+            ],
+            "hint": "Place each number from the factor pair inside its own bracket with x.",
+            "audio_script": "Write x plus three times x minus four equals zero."
+          },
+          {
+            "step_number": 4,
+            "title": "Solve each factor",
+            "working": "A product is zero when at least one factor is zero, so set each bracket to zero.",
+            "result": "x = -3, x = 4",
+            "display": "x = -3,  x = 4",
+            "values": [
+              {"text": "-3", "provenance": "derived"},
+              {"text": "4", "provenance": "derived"}
+            ],
+            "hint": "Set each bracket equal to zero and solve the two linear equations.",
+            "audio_script": "Set each bracket to zero. x equals minus three or x equals four."
+          }
+        ]
+      },
+      "solution_verification": {
+        "passed": true,
+        "recomputed_answer": "{-3, 4}",
+        "matches_stated": true,
+        "method": "llm_judge",
+        "record": "roots of x^2 - x - 12 are -3 and 4; stated answer matches"
+      },
+      "blank_plan": {
+        "question_id": "qe_factor_oneposoneneg_v1",
+        "blanks": [
+          {
+            "step_number": 2,
+            "answer": "3",
+            "occurrence": 1,
+            "prompt": "first factor (positive)",
+            "hint": "product -12, sum -1",
+            "rationale": "core reasoning step, derived value"
+          },
+          {
+            "step_number": 2,
+            "answer": "-4",
+            "occurrence": 1,
+            "prompt": "second factor (negative)",
+            "hint": "product -12, sum -1",
+            "rationale": "core reasoning step, derived value"
+          }
+        ]
+      },
+      "blank_verification": {
+        "passed": true,
+        "span_exists": true,
+        "derived_only": true,
+        "no_leak": true,
+        "reason": "both blanked spans are derived values in step 2; the values 3 and -4 do not reappear in later display lines (step 4 shows -3 and 4)"
+      },
+      "stage2": {
+        "question_id": "qe_factor_oneposoneneg_v1",
+        "continuous_solution": "Step 1: a = 1, b = -1, c = -12\nStep 2: p = [[BLANK:0]],  q = [[BLANK:1]]\nStep 3: (x + 3)(x - 4) = 0\nStep 4: x = -3,  x = 4",
+        "blanks": [
+          {"index": 0, "answer": "3", "prompt": "first factor (positive)", "hint": "product -12, sum -1"},
+          {"index": 1, "answer": "-4", "prompt": "second factor (negative)", "hint": "product -12, sum -1"}
+        ]
+      }
+    },
+    {
+      "question": {
+        "id": "qe_factor_oneposoneneg_v2",
+        "subtopic_name": "a = 1, One Root Positive, One Negative",
+        "method": "factorisation",
+        "statement": "Solve x^2 - 2x - 8 = 0 using factorisation.",
+        "variant_index": 2
+      },
+      "solution": {
+        "question_id": "qe_factor_oneposoneneg_v2",
+        "method_used": "factorisation",
+        "final_answer": "x = -2, x = 4",
+        "steps": [
+          {
+            "step_number": 1,
+            "title": "Identify the coefficients",
+            "working": "Compare the equation with the standard form a x^2 + b x + c = 0.",
+            "result": "a = 1, b = -2, c = -8",
+            "display": "a = 1, b = -2, c = -8",
+            "values": [
+              {"text": "1", "provenance": "given"},
+              {"text": "-2", "provenance": "given"},
+              {"text": "-8", "provenance": "given"}
+            ],
+            "hint": "Match the equation term by term against a x^2 + b x + c.",
+            "audio_script": "Here a is one, b is minus two, and c is minus eight."
+          },
+          {
+            "step_number": 2,
+            "title": "Find the factor pair",
+            "working": "We need two numbers whose product is -8 and whose sum is -2.",
+            "result": "2 and -4",
+            "display": "p = 2,  q = -4",
+            "values": [
+              {"text": "2", "provenance": "derived"},
+              {"text": "-4", "provenance": "derived"}
+            ],
+            "hint": "Look for a factor pair of -8 that adds up to -2.",
+            "audio_script": "Two and minus four multiply to minus eight and add to minus two."
+          },
+          {
+            "step_number": 3,
+            "title": "Write the factored form",
+            "working": "Use the factor pair to write the equation as a product of two brackets.",
+            "result": "(x + 2)(x - 4) = 0",
+            "display": "(x + 2)(x - 4) = 0",
+            "values": [
+              {"text": "2", "provenance": "derived"},
+              {"text": "4", "provenance": "derived"}
+            ],
+            "hint": "Place each number from the factor pair inside its own bracket with x.",
+            "audio_script": "Write x plus two times x minus four equals zero."
+          },
+          {
+            "step_number": 4,
+            "title": "Solve each factor",
+            "working": "Set each bracket to zero and solve.",
+            "result": "x = -2, x = 4",
+            "display": "x = -2,  x = 4",
+            "values": [
+              {"text": "-2", "provenance": "derived"},
+              {"text": "4", "provenance": "derived"}
+            ],
+            "hint": "Set each bracket equal to zero.",
+            "audio_script": "x equals minus two or x equals four."
+          }
+        ]
+      },
+      "solution_verification": {
+        "passed": true,
+        "recomputed_answer": "{-2, 4}",
+        "matches_stated": true,
+        "method": "llm_judge",
+        "record": "roots of x^2 - 2x - 8 are -2 and 4; stated answer matches"
+      },
+      "blank_plan": {
+        "question_id": "qe_factor_oneposoneneg_v2",
+        "blanks": [
+          {"step_number": 2, "answer": "2", "occurrence": 1, "prompt": "first factor", "hint": "product -8, sum -2", "rationale": "derived value, core reasoning"},
+          {"step_number": 2, "answer": "-4", "occurrence": 1, "prompt": "second factor", "hint": "product -8, sum -2", "rationale": "derived value, core reasoning"}
+        ]
+      },
+      "blank_verification": {
+        "passed": true,
+        "span_exists": true,
+        "derived_only": true,
+        "no_leak": true,
+        "reason": "blanked spans 2 and -4 do not reappear in later display lines"
+      },
+      "stage2": {
+        "question_id": "qe_factor_oneposoneneg_v2",
+        "continuous_solution": "Step 1: a = 1, b = -2, c = -8\nStep 2: p = [[BLANK:0]],  q = [[BLANK:1]]\nStep 3: (x + 2)(x - 4) = 0\nStep 4: x = -2,  x = 4",
+        "blanks": [
+          {"index": 0, "answer": "2", "prompt": "first factor", "hint": "product -8, sum -2"},
+          {"index": 1, "answer": "-4", "prompt": "second factor", "hint": "product -8, sum -2"}
+        ]
+      }
+    }
+  ],
+
+  "page_copy": {
+    "subtopic_description": "Equations where c < 0 so one root is positive and one is negative; the sign of b tells which root has greater magnitude.",
+    "seo_title": "Class 10 Factorisation - One Positive One Negative Root",
+    "seo_description": "Practise solving monic quadratics with one positive and one negative root by factorisation, across three stage-wise levels.",
+    "key_formula": "Split b into p + q with p x q = c; since c < 0 one of p, q is positive and one negative",
+    "variable_definitions": [
+      "a, b, c: coefficients of the quadratic",
+      "p, q: the factor pair, p + q = b and p x q = c",
+      "Root: a value of x that makes the expression zero"
+    ],
+    "faqs": [
+      {"q": "How do I know one root is positive and one negative?", "a": "When the constant term c is negative, the product of the roots is negative, so the two roots must have opposite signs."},
+      {"q": "Which root is larger in magnitude?", "a": "The sign of b tells you: the root with the larger magnitude carries the opposite sign to b."},
+      {"q": "What if I swap p and q?", "a": "It does not matter. The two brackets can be written in either order and the roots come out the same."},
+      {"q": "Do I always get integer roots here?", "a": "In this sub-topic yes, because the factor pair is chosen to be whole numbers. Other sub-topics cover non-integer cases."},
+      {"q": "Is factorisation faster than the quadratic formula?", "a": "For equations that factor cleanly, yes. The formula always works but involves a square root you can usually avoid here."},
+      {"q": "Where does this appear in the board exam?", "a": "Solving a quadratic by factorisation is a standard 2 to 3 mark question in the Class 10 paper."}
+    ]
+  }
+}

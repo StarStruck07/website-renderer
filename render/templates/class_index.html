@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="crumbs"><a href="{{ '/practice' | url }}">Home</a><span class="sep">&gt;</span><span class="here">Practice</span></div>
+<h1 class="hero">Choose Your Class</h1>
+<p class="sub">{% if selected %}Class {{ selected }} — Select a chapter to begin{% else %}Select your class to see chapters{% endif %}</p>
+
+<div class="grid classes">
+  {% for c in classes %}
+  <a class="card class-card {% if c == selected %}on{% endif %}"
+     href="{{ ('/practice/class-' ~ c) | url }}">
+    <div class="num">{{ c }}</div>
+    <div class="lbl">Class {{ c | word }}</div>
+  </a>
+  {% endfor %}
+</div>
+
+{% if selected %}
+<div class="grid chapters">
+  {% for ch in chapters %}
+  <a class="card chapter-card" href="{{ ch.href | url }}">
+    <div class="eyebrow">Chapter {{ ch.no }}</div>
+    <h3>{{ ch.title }}</h3>
+    <p>{{ ch.desc }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="panel"><strong>Quick Revision Tips</strong><span class="plus">+</span></div>
+{% endif %}
+{% endblock %}

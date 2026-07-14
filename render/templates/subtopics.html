@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block body %}
+<a class="back" href="{{ chapter_href | url }}">← Back to Topics</a>
+<h1 class="hero">{{ topic_title }} - Choose Sub-topic</h1>
+<p class="sub">Select a precise skill before starting stages.</p>
+
+{% for s in subtopics %}
+<section class="rowcard">
+  <h3>{{ s.subtopic_title }}</h3>
+  <p>{{ s.desc }}</p>
+  <a class="btn" href="{{ s.href | url }}">Open Stages</a>
+</section>
+{% endfor %}
+{% endblock %}

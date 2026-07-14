@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="stage-banner" data-node="{{ b.node_id }}" data-stage="{{ stage }}"
+         data-timed="{{ 'true' if stage != 1 else 'false' }}"
+         data-seconds="{{ seconds }}" data-count="{{ questions | length }}">
+  <h3>{{ cfg.title }}</h3>
+  <p>{{ blurb }}</p>
+  <p class="meta">Sub-topic: {{ b.subtopic_title }}</p>
+  <p class="meta">
+    <span class="qcount">Question 1 of {{ questions | length }}</span>
+    <span class="progress-t">Progress: 0%</span>
+    <span class="accuracy-t">Accuracy: 0%</span>
+    {% if stage == 1 %}<span class="step-t">Step 1 of 4</span>
+    {% else %}<span class="timer-t">Timer: --:--</span>{% endif %}
+  </p>
+  <div class="bar"><div class="fill"></div></div>
+</section>
+
+{% for q in questions %}
+<section class="qcard" data-q="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+  <div class="qhead">
+    {% if stage == 1 %}
+      <h3 class="step-title">Step 1 of 4</h3><span class="mode">Learning Mode (No timer)</span>
+    {% else %}
+      <h3>Q{{ loop.index }} of {{ questions | length }}</h3>
+      <span class="mode">Time Left: <span class="tleft">--:--</span></span>
+    {% endif %}
+  </div>
+
+  <p class="stmt">{{ q.statement }}</p>
+
+  {% if stage == 1 %}
+    {% for s in q.steps %}
+    <div class="step" data-step="{{ loop.index0 }}" {% if not loop.first %}hidden{% endif %}>
+      <p class="prompt"><strong>{{ s.prompt }}</strong></p>
+      <label>{{ s.input_hint }}</label>
+      <input class="ans" data-answer="{{ s.answer }}" data-format="{{ s.input_format }}"
+             data-tol="{{ s.tolerance }}" autocomplete="off">
+      <div class="btns">
+        <button class="btn primary submit">Submit / Check Answer</button>
+        <button class="btn ghost hint" data-hint="{{ s.hint }}">Hint</button>
+        <button class="btn ghost audio" data-script="{{ s.audio_script }}">Audio Explanation</button>
+        <button class="btn ghost reveal">Show Answer</button>
+      </div>
+      <div class="feedback"></div>
+    </div>
+    {% endfor %}
+
+  {% elif stage == 2 %}
+    {% for blk in q.blocks %}
+    <div class="block">
+      <h4>{{ blk.title }}</h4>
+      {% for bl in q.blanks if bl.group == blk.id %}
+      <div class="blankline">
+        <span class="blabel">{{ bl.label }}</span>
+        <input class="ans blank" data-answer="{{ bl.answer }}" data-format="{{ bl.input_format }}"
+               data-tol="{{ bl.tolerance }}" autocomplete="off">
+        <span class="bsuffix">{{ bl.suffix }}</span>
+      </div>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="btns">
+      <button class="btn primary submit-all">Submit / Check Answer</button>
+      <button class="btn ghost hint" data-hint="{{ q.hint }}">Hint</button>
+      <button class="btn ghost audio" data-script="{{ q.hint }}">Audio Explanation</button>
+      <button class="btn ghost reveal-all">Show Answer</button>
+    </div>
+    <div class="feedback"></div>
+
+  {% else %}
+    <label>{{ q.input_hint }}</label>
+    <input class="ans" data-answer="{{ q.final_answer }}" data-format="{{ q.input_format }}"
+           data-tol="{{ q.tolerance }}" autocomplete="off">
+    <div class="btns">
+      <button class="btn primary submit-final">Submit / Check Answer</button>
+      <button class="btn ghost hint" data-hint="{{ q.hint }}">Hint</button>
+      <button class="btn ghost audio" data-script="{{ q.hint }}">Audio Explanation</button>
+      <button class="btn ghost reveal">Show Answer</button>
+    </div>
+    <div class="feedback"></div>
+  {% endif %}
+</section>
+{% endfor %}
+
+<section class="done" hidden>
+  <h3>Stage complete</h3>
+  <p class="result"></p>
+  <a class="btn" href="{{ b.stages_route | url }}">Back to stages</a>
+</section>
+
+<div class="adslot">ADVERTISEMENT</div>
+{% endblock %}

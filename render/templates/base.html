@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ seo_title }}</title>
+<meta name="description" content="{{ seo_description }}">
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['$', '$']], displayMath: [['$$', '$$']] },
+    options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+  };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+<link rel="stylesheet" href="{{ '/static/site.css' | url }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ '/practice' | url }}">
+    <span class="drop"></span><span class="wordmark">SMARTSA</span>
+  </a>
+  <div class="topbar-right">
+    <div class="coins">🪙 0</div>
+    <div class="avatar"></div>
+    <div class="hi">Hi, user</div>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="sidebar">
+    <a href="{{ '/practice' | url }}">Home</a>
+    <a href="{{ '/practice' | url }}">Solvi</a>
+    <a href="{{ '/practice' | url }}">Skills</a>
+    <a href="{{ '/practice' | url }}">Hindi</a>
+    <a class="active" href="{{ '/practice' | url }}">Practice</a>
+    <a href="{{ '/practice' | url }}">🏆</a>
+  </nav>
+
+  <main class="content">
+    {% if breadcrumbs %}
+    <div class="crumbs">
+      {% for c in breadcrumbs %}
+        {% if c.href %}<a href="{{ c.href | url }}">{{ c.label }}</a>{% else %}<span class="here">{{ c.label }}</span>{% endif %}
+        {% if not loop.last %}<span class="sep">&gt;</span>{% endif %}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% block body %}{% endblock %}
+  </main>
+</div>
+
+<footer class="build">
+  built {{ build_time }} · {{ page_count }} pages · renderer is deterministic, no model involved
+</footer>
+<script src="{{ '/static/practice.js' | url }}"></script>
+</body>
+</html>

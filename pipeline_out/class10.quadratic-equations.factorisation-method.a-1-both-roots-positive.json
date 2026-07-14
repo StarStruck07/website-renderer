@@ -1,0 +1,493 @@
+{
+  "schema_version": 1,
+  "node_id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive",
+  "class_no": 10,
+  "chapter": "quadratic-equations",
+  "chapter_title": "Quadratic Equations",
+  "topic": "factorisation-method",
+  "topic_title": "Factorisation Method",
+  "subtopic": "a-1-both-roots-positive",
+  "subtopic_title": "a = 1, Both Roots Positive",
+  "description": "Equations where b < 0 and c > 0 — both roots are positive integers. Find a pair that multiplies to c and sums to |b|.",
+  "seo_title": "Class 10 Quadratic Equations — a = 1, Both Roots Positive Practice Questions",
+  "seo_description": "Equations where b < 0 and c > 0 — both roots are positive integers. Find a pair that multiplies to c and sums to |b|.",
+  "recall": {
+    "key_formula": "Split $b$ into $p + q$ with $p \\times q = a \\cdot c$, then factorise and set each factor to zero",
+    "variable_definitions": [
+      "$a, b, c$: coefficients of the quadratic",
+      "$p, q$: the split values, $p + q = b$ and $p \\times q = c$",
+      "Root: a value of $x$ that makes the expression zero"
+    ],
+    "worked_example": [
+      "Solve $x^2 - 5x + 6 = 0$ using factorisation.",
+      "Identify $b$ and $c$ $\\Rightarrow$ $-5,6$",
+      "Find $p$ and $q$ with $p + q = -5$ and $p \\times q = 6$ $\\Rightarrow$ $-2,-3$",
+      "Write the factored form $\\Rightarrow$ $-5$",
+      "Solve $(x - 2)(x - 3) = 0$ $\\Rightarrow$ $2,3$"
+    ]
+  },
+  "faqs": [
+    {
+      "q": "Interesting fact about quadratic equations",
+      "a": "Methods for solving quadratics appear on Babylonian clay tablets from around 2000 BC, long before algebraic notation existed."
+    },
+    {
+      "q": "In which competitive exams are quadratic equations tested?",
+      "a": "They appear in JEE Main, NTSE, olympiad screening rounds, and in the quantitative sections of most aptitude tests."
+    },
+    {
+      "q": "Why do students find quadratic equation word problems difficult?",
+      "a": "The algebra is rarely the obstacle. The difficulty is translating the sentence into an equation and then discarding the root that does not fit the context."
+    },
+    {
+      "q": "What is the most common mistake in quadratic equation word problems?",
+      "a": "Accepting a negative or fractional root for a quantity that must be a positive whole number, such as an age or a count of objects."
+    },
+    {
+      "q": "Are quadratic equation word problems asked in CBSE board exams?",
+      "a": "Yes. They are a recurring 3-mark or 4-mark question in the Class 10 board paper."
+    },
+    {
+      "q": "How do I start solving a quadratic word problem?",
+      "a": "Name the unknown, write every other quantity in terms of it, then turn the one condition you have not used yet into an equation."
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Stage 1: Accuracy",
+      "blurb": "Guided concept-building questions focused on method correctness with no time pressure.",
+      "bullets": [
+        "Step-by-step guided questions",
+        "Small subjective checks"
+      ],
+      "min_accuracy": 80,
+      "time_limit_label": "No time limit",
+      "unlocked_by": null,
+      "question_count": 2
+    },
+    {
+      "stage": 2,
+      "title": "Stage 2: Speed & Accuracy",
+      "blurb": "Timed fluency practice with reduced guidance while preserving correctness.",
+      "bullets": [
+        "Timed fill-in-the-blank factorisation flow",
+        "Minimal guidance solving"
+      ],
+      "min_accuracy": 80,
+      "time_limit_label": "90% of Stage 1 completion time",
+      "unlocked_by": "accuracy",
+      "question_count": 2
+    },
+    {
+      "stage": 3,
+      "title": "Stage 3: Exam Stage",
+      "blurb": "Exam-pattern questions mapped to board-style framing and time pressure.",
+      "bullets": [
+        "Board exam style subjective questions",
+        "Sample/PYQ pattern style prompts"
+      ],
+      "min_accuracy": 80,
+      "time_limit_label": "90% of Stage 2 completion time",
+      "unlocked_by": "speed",
+      "question_count": 2
+    }
+  ],
+  "questions": {
+    "accuracy": [
+      {
+        "id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive.s1.0",
+        "stage": 1,
+        "statement": "Solve $x^2 - 5x + 6 = 0$ using factorisation.",
+        "steps": [
+          {
+            "prompt": "Identify $b$ and $c$. Enter as $b, c$.",
+            "answer": "-5,6",
+            "input_format": "pair",
+            "input_hint": "Answer (Example: 4,-21)",
+            "tolerance": 0.0,
+            "hint": "Compare the equation with $ax^2 + bx + c = 0$.",
+            "audio_script": "Compare with a x squared plus b x plus c. Here b is -5 and c is 6."
+          },
+          {
+            "prompt": "Find $p$ and $q$ with $p + q = -5$ and $p \\times q = 6$. Enter as $p, q$.",
+            "answer": "-2,-3",
+            "input_format": "pair",
+            "input_hint": "Answer (Example: 3,-7)",
+            "tolerance": 0.0,
+            "hint": "You need two numbers whose product is $6$ and whose sum is $-5$.",
+            "audio_script": "Look for a factor pair of c that adds up to b."
+          },
+          {
+            "prompt": "Write the factored form. For $p = -2$ and $q = -3$: $(x - 2)(x - 3) = 0$. Verify by expanding, enter $b$ of the expanded form.",
+            "answer": "-5",
+            "input_format": "integer",
+            "input_hint": "Answer (Enter the coefficient of x in the expanded form)",
+            "tolerance": 0.0,
+            "hint": "Expand the brackets and read off the coefficient of $x$.",
+            "audio_script": "Expand and check the middle coefficient matches b."
+          },
+          {
+            "prompt": "Solve $(x - 2)(x - 3) = 0$. Enter both roots as $x_1, x_2$.",
+            "answer": "2,3",
+            "input_format": "pair",
+            "input_hint": "Answer (Two integers, e.g. -3,7)",
+            "tolerance": 0.0,
+            "hint": "A product is zero when one of its factors is zero.",
+            "audio_script": "Set each bracket to zero and solve."
+          }
+        ],
+        "blocks": [],
+        "blanks": [],
+        "final_answer": null,
+        "input_format": null,
+        "input_hint": null,
+        "tolerance": 0.0,
+        "hint": "",
+        "audio_script": "",
+        "verify_code": "assert set(solve(x**2 + (-5)*x + (6), x)) == {2, 3}"
+      },
+      {
+        "id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive.s1.1",
+        "stage": 1,
+        "statement": "Solve $x^2 - 9x + 20 = 0$ using factorisation.",
+        "steps": [
+          {
+            "prompt": "Identify $b$ and $c$. Enter as $b, c$.",
+            "answer": "-9,20",
+            "input_format": "pair",
+            "input_hint": "Answer (Example: 4,-21)",
+            "tolerance": 0.0,
+            "hint": "Compare the equation with $ax^2 + bx + c = 0$.",
+            "audio_script": "Compare with a x squared plus b x plus c. Here b is -9 and c is 20."
+          },
+          {
+            "prompt": "Find $p$ and $q$ with $p + q = -9$ and $p \\times q = 20$. Enter as $p, q$.",
+            "answer": "-4,-5",
+            "input_format": "pair",
+            "input_hint": "Answer (Example: 3,-7)",
+            "tolerance": 0.0,
+            "hint": "You need two numbers whose product is $20$ and whose sum is $-9$.",
+            "audio_script": "Look for a factor pair of c that adds up to b."
+          },
+          {
+            "prompt": "Write the factored form. For $p = -4$ and $q = -5$: $(x - 4)(x - 5) = 0$. Verify by expanding, enter $b$ of the expanded form.",
+            "answer": "-9",
+            "input_format": "integer",
+            "input_hint": "Answer (Enter the coefficient of x in the expanded form)",
+            "tolerance": 0.0,
+            "hint": "Expand the brackets and read off the coefficient of $x$.",
+            "audio_script": "Expand and check the middle coefficient matches b."
+          },
+          {
+            "prompt": "Solve $(x - 4)(x - 5) = 0$. Enter both roots as $x_1, x_2$.",
+            "answer": "4,5",
+            "input_format": "pair",
+            "input_hint": "Answer (Two integers, e.g. -3,7)",
+            "tolerance": 0.0,
+            "hint": "A product is zero when one of its factors is zero.",
+            "audio_script": "Set each bracket to zero and solve."
+          }
+        ],
+        "blocks": [],
+        "blanks": [],
+        "final_answer": null,
+        "input_format": null,
+        "input_hint": null,
+        "tolerance": 0.0,
+        "hint": "",
+        "audio_script": "",
+        "verify_code": "assert set(solve(x**2 + (-9)*x + (20), x)) == {4, 5}"
+      }
+    ],
+    "speed": [
+      {
+        "id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive.s2.0",
+        "stage": 2,
+        "statement": "Solve $x^2 - 5x + 6 = 0$ using factorisation.",
+        "steps": [],
+        "blocks": [
+          {
+            "id": "b1",
+            "title": "Step 1: Identify the coefficients",
+            "lines": []
+          },
+          {
+            "id": "b2",
+            "title": "Step 2: Find factor pair p and q",
+            "lines": []
+          },
+          {
+            "id": "b3",
+            "title": "Step 3: Write the factored form",
+            "lines": []
+          },
+          {
+            "id": "b4",
+            "title": "Step 4: Solve each factor",
+            "lines": []
+          }
+        ],
+        "blanks": [
+          {
+            "id": "a",
+            "label": "$a =$",
+            "suffix": "(coefficient of x²)",
+            "answer": "1",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b1"
+          },
+          {
+            "id": "b",
+            "label": "$b =$",
+            "suffix": "(coefficient of x)",
+            "answer": "-5",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b1"
+          },
+          {
+            "id": "c",
+            "label": "$c =$",
+            "suffix": "(constant term)",
+            "answer": "6",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b1"
+          },
+          {
+            "id": "sum",
+            "label": "$p + q =$",
+            "suffix": "(must equal b)",
+            "answer": "-5",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "prod",
+            "label": "$p \\times q =$",
+            "suffix": "(must equal c, since a = 1)",
+            "answer": "6",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "p",
+            "label": "$p =$",
+            "suffix": "",
+            "answer": "-2",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "q",
+            "label": "$q =$",
+            "suffix": "",
+            "answer": "-3",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "fac",
+            "label": "$(x +$",
+            "suffix": "$)(x - 3) = 0$",
+            "answer": "-2",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b3"
+          },
+          {
+            "id": "root1",
+            "label": "$x - 2 = 0 \\rightarrow x =$",
+            "suffix": "",
+            "answer": "2",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b4"
+          },
+          {
+            "id": "root2",
+            "label": "$x - 3 = 0 \\rightarrow x =$",
+            "suffix": "",
+            "answer": "3",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b4"
+          }
+        ],
+        "final_answer": null,
+        "input_format": null,
+        "input_hint": null,
+        "tolerance": 0.0,
+        "hint": "Split the middle term, then set each factor to zero.",
+        "audio_script": "",
+        "verify_code": "assert set(solve(x**2 + (-5)*x + (6), x)) == {2, 3}"
+      },
+      {
+        "id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive.s2.1",
+        "stage": 2,
+        "statement": "Solve $x^2 - 9x + 20 = 0$ using factorisation.",
+        "steps": [],
+        "blocks": [
+          {
+            "id": "b1",
+            "title": "Step 1: Identify the coefficients",
+            "lines": []
+          },
+          {
+            "id": "b2",
+            "title": "Step 2: Find factor pair p and q",
+            "lines": []
+          },
+          {
+            "id": "b3",
+            "title": "Step 3: Write the factored form",
+            "lines": []
+          },
+          {
+            "id": "b4",
+            "title": "Step 4: Solve each factor",
+            "lines": []
+          }
+        ],
+        "blanks": [
+          {
+            "id": "a",
+            "label": "$a =$",
+            "suffix": "(coefficient of x²)",
+            "answer": "1",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b1"
+          },
+          {
+            "id": "b",
+            "label": "$b =$",
+            "suffix": "(coefficient of x)",
+            "answer": "-9",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b1"
+          },
+          {
+            "id": "c",
+            "label": "$c =$",
+            "suffix": "(constant term)",
+            "answer": "20",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b1"
+          },
+          {
+            "id": "sum",
+            "label": "$p + q =$",
+            "suffix": "(must equal b)",
+            "answer": "-9",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "prod",
+            "label": "$p \\times q =$",
+            "suffix": "(must equal c, since a = 1)",
+            "answer": "20",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "p",
+            "label": "$p =$",
+            "suffix": "",
+            "answer": "-4",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "q",
+            "label": "$q =$",
+            "suffix": "",
+            "answer": "-5",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b2"
+          },
+          {
+            "id": "fac",
+            "label": "$(x +$",
+            "suffix": "$)(x - 5) = 0$",
+            "answer": "-4",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b3"
+          },
+          {
+            "id": "root1",
+            "label": "$x - 4 = 0 \\rightarrow x =$",
+            "suffix": "",
+            "answer": "4",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b4"
+          },
+          {
+            "id": "root2",
+            "label": "$x - 5 = 0 \\rightarrow x =$",
+            "suffix": "",
+            "answer": "5",
+            "input_format": "integer",
+            "tolerance": 0.0,
+            "group": "b4"
+          }
+        ],
+        "final_answer": null,
+        "input_format": null,
+        "input_hint": null,
+        "tolerance": 0.0,
+        "hint": "Split the middle term, then set each factor to zero.",
+        "audio_script": "",
+        "verify_code": "assert set(solve(x**2 + (-9)*x + (20), x)) == {4, 5}"
+      }
+    ],
+    "exam": [
+      {
+        "id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive.s3.0",
+        "stage": 3,
+        "statement": "Solve $x^2 - 9x + 20 = 0$ using factorisation. Enter the roots as $a, b$.",
+        "steps": [],
+        "blocks": [],
+        "blanks": [],
+        "final_answer": "4,5",
+        "input_format": "pair",
+        "input_hint": "Enter your answer",
+        "tolerance": 0.0,
+        "hint": "Factorise by splitting the middle term.",
+        "audio_script": "",
+        "verify_code": "assert set(solve(x**2 + (-9)*x + (20), x)) == {4, 5}"
+      },
+      {
+        "id": "class10.quadratic-equations.factorisation-method.a-1-both-roots-positive.s3.1",
+        "stage": 3,
+        "statement": "Solve $x^2 - 10x + 21 = 0$ using factorisation. Enter the roots as $a, b$.",
+        "steps": [],
+        "blocks": [],
+        "blanks": [],
+        "final_answer": "3,7",
+        "input_format": "pair",
+        "input_hint": "Enter your answer",
+        "tolerance": 0.0,
+        "hint": "Factorise by splitting the middle term.",
+        "audio_script": "",
+        "verify_code": "assert set(solve(x**2 + (-10)*x + (21), x)) == {3, 7}"
+      }
+    ]
+  },
+  "content_hash": "f739da43fddc4f33"
+}
