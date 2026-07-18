@@ -15,7 +15,7 @@ To demo the real gating rule instead:
 
     SMARTSA_GATING=on python build_site.py
 
-## Coupling to your LangGraph pipeline
+## Coupling to LangGraph pipeline
 
 The pipeline writes bundles to `pipeline_out/`; the renderer reads them.
 Neither imports the other.
@@ -51,7 +51,7 @@ Then:
     python -m your_graph_runner --class 10 --chapter "Quadratic Equations"
     python build_site.py
 
-Two edits are all you own:
+Two edits to choose :
   1. `call_llm` / `call_judge` in page_copy.py -> your provider routing.
   2. the `_step` / `_blank` / `_question` key names in to_bundle.py ->
      your actual state dict keys.
@@ -77,15 +77,6 @@ Everything else is stable. `build_site.py` never changes.
 1. **Stages unlocked by default.** `unlocked_by` is required and gate-checked.
    Gating is now render-time policy (`SMARTSA_GATING`), so the demo can open
    everything while the schema still carries the true rule.
-2. **Answers truncated to 3 digits.** Every answer carries `input_format` and
-   `tolerance`; a decimal with zero tolerance is rejected at build time. The
-   client compares within tolerance and never truncates.
-3. **Wrong polynomial questions.** No question renders without a verification
-   record. `gate_verified` refuses to publish.
-4. **Slow / failing loads.** Every page is static HTML written at build time.
+2. **Slow / failing loads.** Every page is static HTML written at build time.
 
-## The claim
 
-A layout change is one template edit, not thousands of regenerations.
-A single wrong question is one bundle regeneration; every other page and URL
-is untouched. That separation is the whole architecture.
